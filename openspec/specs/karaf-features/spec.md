@@ -8,7 +8,7 @@ Defines the Apache Karaf feature descriptor for deploying the OSGi Email service
 
 The module produces a Karaf features XML file declaring the `osgi-email` feature. This feature aggregates:
 
-- Feature dependencies: `http`, `spring [5.3,5.4)`, `guava-30`, `subethamail`, `scr`
+- Feature dependencies: `http`, `spring [5.3,5.4)`, `guava-33`, `subethamail`, `scr`
 - Bundle JARs: `handlebars`, `osgi-email-api`, `osgi-email-impl`, `javax.mail-api`, `emailaddress-rfc2822`, `throwing-function`
 - Service capability: `org.springframework.mail.javamail.JavaMailSender`
 
@@ -25,7 +25,7 @@ The `osgi-email` feature SHALL include all bundles necessary for the email servi
 
 ### Requirement: Feature SHALL depend on prerequisite features
 
-The `osgi-email` feature SHALL declare dependencies on `http`, `spring [5.3,5.4)`, `guava-30`, `subethamail`, and `scr` features.
+The `osgi-email` feature SHALL declare dependencies on `http`, `spring [5.3,5.4)`, `guava-33`, `subethamail`, and `scr` features.
 
 #### Scenario: Feature resolution
 - **GIVEN** a Karaf container

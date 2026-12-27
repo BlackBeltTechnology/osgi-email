@@ -59,7 +59,7 @@ osgi-email-parent/
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `osgi-email-karaf-features/` | Karaf feature | Feature XML declaring the `osgi-email` feature with dependencies on `http`, `spring [5.3,5.4)`, `guava-30`, `subethamail`, `scr`, and all required bundle JARs. |
+| `osgi-email-karaf-features/` | Karaf feature | Feature XML declaring the `osgi-email` feature with dependencies on `http`, `spring [5.3,5.4)`, `guava-33`, `subethamail`, `scr`, and all required bundle JARs. |
 
 ### Test Layer
 
