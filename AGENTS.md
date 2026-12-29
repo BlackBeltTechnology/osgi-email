@@ -77,7 +77,7 @@ osgi-email-parent/
 - **javax.mail** (1.6.2) — Java Mail API
 - **SubEthaSMTP** (3.1.7) — Embedded SMTP server for testing
 - **emailaddress-rfc2822** (2.2.0) — RFC2822-compliant email address validation
-- **Lombok** (1.18.34) — `@Builder`, `@Slf4j`, `@Getter`, `@SneakyThrows` code generation
+- **Lombok** (1.18.48) — `@Builder`, `@Slf4j`, `@Getter`, `@SneakyThrows` code generation
 - **Guava** (30.0-jre) — Utility collections
 
 ### Build & Quality
@@ -88,9 +88,9 @@ osgi-email-parent/
 - **JUnit 5** (5.6.2) — Unit testing (Jupiter)
 - **JUnit 4** — Integration testing (Pax Exam requires it)
 - **Pax Exam** (4.13.5) — OSGi container integration testing
-- **Mockito** (3.0.0) — Mocking
+- **Mockito** (5.25.0) — Mocking
 - **Hamcrest** (2.1) — Assertions
-- **JaCoCo** (0.8.12) — Code coverage
+- **JaCoCo** (0.8.16) — Code coverage
 - **SonarQube** — Code quality analysis
 
 ## Build Commands
