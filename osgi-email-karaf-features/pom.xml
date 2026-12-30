@@ -125,6 +125,11 @@
             <build>
                 <plugins>
                     <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                    </plugin>
+
+                    <plugin>
                         <groupId>org.apache.karaf.tooling</groupId>
                         <artifactId>karaf-maven-plugin</artifactId>
                         <version>${karaf-version}</version>
@@ -151,8 +156,7 @@
                                         <descriptor>
                                             mvn:org.apache.karaf.features/enterprise/${karaf-version}/xml/features
                                         </descriptor>
-                                        <descriptor>mvn:org.apache.karaf.features/spring-legacy/${karaf-version}/xml/features
-                                        </descriptor>
+                                        <descriptor>file:${spring-legacy-features}</descriptor>
                                         <descriptor>
                                             mvn:hu.blackbelt.karaf.features/google-features/${karaf-features-version}/xml/features
                                         </descriptor>
@@ -214,7 +218,7 @@
                     <classifier>features</classifier>
                     <type>xml</type>
                     <scope>runtime</scope>
-                    <version>${karaf-version}</version>
+                    <version>${spring-legacy-version}</version>
                 </dependency>
 
                 <dependency>
