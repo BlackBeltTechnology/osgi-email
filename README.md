@@ -127,7 +127,7 @@ graph LR
         SubEtha["SubEthaSMTP 3.1"]
         RFC2822["emailaddress-rfc2822"]
         OSGi["OSGi DS 6.0"]
-        Karaf["Apache Karaf 4.4"]
+        Karaf["Apache Karaf 4.5"]
     end
     subgraph Project
         API["osgi-email-api"]
