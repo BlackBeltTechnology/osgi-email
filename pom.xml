@@ -34,7 +34,7 @@
         <spring.version>5.2.0.RELEASE</spring.version>
         <email.version>1.16.18</email.version>
 
-        <karaf-features-version>3.0.0.20261230_212801_985f6aff_feature_JNG_6548_Karaf45Jakarta</karaf-features-version>
+        <karaf-features-version>3.0.0.20261231_215728_de61ea01_develop</karaf-features-version>
         <sonar-maven-plugin-version>3.7.0.1746</sonar-maven-plugin-version>
 
         <!--suppress UnresolvedMavenProperty -->
@@ -191,11 +191,10 @@
                             </goals>
                             <configuration>
                                 <target>
-                                    <copy file="${org.apache.karaf.features:spring-legacy:xml:features}"
-                                          tofile="${spring-legacy-features}" encoding="UTF-8" overwrite="true">
+                                    <copy file="${org.apache.karaf.features:spring-legacy:xml:features}" tofile="${spring-legacy-features}" encoding="UTF-8" overwrite="true">
                                         <filterchain>
                                             <linecontains negate="true">
-                                                <contains value="&lt;repository&gt;"/>
+                                                <contains value="&lt;repository&gt;" />
                                             </linecontains>
                                         </filterchain>
                                     </copy>
