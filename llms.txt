@@ -20,7 +20,7 @@ Key facts:
 - [osgi-email-api/pom.xml](osgi-email-api/pom.xml): Service interface (`EmailService`) and builder-pattern DTOs (`EmailMessage`, `BinaryAttachment`) — no external dependencies
 - [osgi-email-impl/pom.xml](osgi-email-impl/pom.xml): Implementation using Spring Mail and Handlebars templating, plus `JavaMailSenderActivator` (SMTP config) and `LogSmtpServer` (embedded test SMTP)
 - [osgi-email-karaf-features/src/main/feature/feature.xml](osgi-email-karaf-features/src/main/feature/feature.xml): Karaf feature descriptor declaring the `osgi-email` feature and its dependencies
-- [osgi-email-itest/pom.xml](osgi-email-itest/pom.xml): Pax Exam integration tests running in a real Karaf 4.4.7 container against the embedded SubEthaSMTP server
+- [osgi-email-itest/pom.xml](osgi-email-itest/pom.xml): Pax Exam integration tests running in a real Karaf 4.5.1 container against the embedded SubEthaSMTP server
 
 ## Depends on
 

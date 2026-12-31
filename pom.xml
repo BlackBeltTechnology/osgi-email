@@ -9,7 +9,7 @@
     <description>Email services</description>
 
     <properties>
-        <revision>1.0.1-SNAPSHOT</revision>
+        <revision>2.0.0-SNAPSHOT</revision>
         <maven>3.9.4</maven>
         <project-shortname>osgi-email</project-shortname>
         <project-repositoryId>BlackBeltTechnology/osgi-email</project-repositoryId>
@@ -21,7 +21,10 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
 
-        <karaf-version>4.4.7</karaf-version>
+        <karaf-version>4.5.1</karaf-version>
+        <!-- Last Karaf release with Spring 5.3 features. Karaf 4.5 only has Spring 6, see spring-legacy-features below -->
+        <spring-legacy-version>4.4.8</spring-legacy-version>
+        <spring-legacy-features>${project.build.directory}/spring-legacy/features.xml</spring-legacy-features>
 
         <slf4j.version>1.7.32</slf4j.version>
 
@@ -31,7 +34,7 @@
         <spring.version>5.2.0.RELEASE</spring.version>
         <email.version>1.16.18</email.version>
 
-        <karaf-features-version>2.0.2.20261227_234101_a1961fe9_develop</karaf-features-version>
+        <karaf-features-version>3.0.0.20261230_212801_985f6aff_feature_JNG_6548_Karaf45Jakarta</karaf-features-version>
         <sonar-maven-plugin-version>3.7.0.1746</sonar-maven-plugin-version>
 
         <!--suppress UnresolvedMavenProperty -->
@@ -172,6 +175,34 @@
                             <!-- <Include-Resource>{maven-resources}</Include-Resource> -->
                         </instructions>
                     </configuration>
+                </plugin>
+
+                <!-- Copies spring-legacy without its repositories: they bring Karaf 4.4 and Jetty 9 into Karaf 4.5 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-antrun-plugin</artifactId>
+                    <version>3.1.0</version>
+                    <executions>
+                        <execution>
+                            <id>spring-legacy-features</id>
+                            <phase>generate-resources</phase>
+                            <goals>
+                                <goal>run</goal>
+                            </goals>
+                            <configuration>
+                                <target>
+                                    <copy file="${org.apache.karaf.features:spring-legacy:xml:features}"
+                                          tofile="${spring-legacy-features}" encoding="UTF-8" overwrite="true">
+                                        <filterchain>
+                                            <linecontains negate="true">
+                                                <contains value="&lt;repository&gt;"/>
+                                            </linecontains>
+                                        </filterchain>
+                                    </copy>
+                                </target>
+                            </configuration>
+                        </execution>
+                    </executions>
                 </plugin>
 
                 <plugin>
