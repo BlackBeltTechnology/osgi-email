@@ -65,7 +65,7 @@ osgi-email-parent/
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `osgi-email-itest/` | jar | Pax Exam integration tests (`@RunWith(PaxExam.class)`) running inside a real Karaf 4.4.7 container. Tests email sending with templates, attachments, and inline content against the embedded SubEthaSMTP server on port 10025. Uses JUnit 4 (Pax Exam requirement). |
+| `osgi-email-itest/` | jar | Pax Exam integration tests (`@RunWith(PaxExam.class)`) running inside a real Karaf 4.5.1 container. Tests email sending with templates, attachments, and inline content against the embedded SubEthaSMTP server on port 10025. Uses JUnit 4 (Pax Exam requirement). |
 
 ## Technology Stack
 
@@ -83,7 +83,7 @@ osgi-email-parent/
 ### Build & Quality
 - **Maven** 3.9+ with `./mvnw` wrapper
 - **Maven Bundle Plugin** (6.0.0) — OSGi bundle packaging
-- **Karaf Maven Plugin** (4.4.7) — Feature verification
+- **Karaf Maven Plugin** (4.5.1) — Feature verification
 - **Flatten Maven Plugin** (1.1.0) — CI-friendly `${revision}` versioning
 - **JUnit 5** (5.6.2) — Unit testing (Jupiter)
 - **JUnit 4** — Integration testing (Pax Exam requires it)
@@ -152,7 +152,7 @@ mvn clean install -DskipModules=true
 ## Git Workflow
 
 - **Main Branch:** `develop`
-- **Versioning:** `${revision}` property (currently `1.0.1-SNAPSHOT`), managed by `flatten-maven-plugin`
+- **Versioning:** `${revision}` property (currently `2.0.0-SNAPSHOT`), managed by `flatten-maven-plugin`
 - **Branch naming:** GitFlow — `feature/JNG-*`, `release/*`, `bugfix/JNG-*`, `support/JNG-*`, `hotfix/JNG-*`
 - **Rule:** Every commit must reference a JIRA ticket (`JNG-xxx`)
 - **CI:** GitHub Actions — build on push to `develop`, PRs to `develop`/`master`/`release/*`
@@ -164,7 +164,8 @@ mvn clean install -DskipModules=true
 3. The bundle plugin's Export-Package currently references `hu.blackbelt.epsilon.runtime.*` which appears to be a copy-paste artifact; the actual packages are `hu.blackbelt.email.api` and `hu.blackbelt.email.impl`.
 4. Integration tests require the full Karaf container to be provisioned — they are significantly slower than unit tests.
 5. The project uses `@SneakyThrows` from Lombok to handle checked exceptions in `sendMessage()`.
-6. Template field is named `plaintTemplate` (not `plainTemplate`) — this is the established API name.
+6. Karaf 4.5 has no `spring-legacy` features, only Spring 6. The build copies `spring-legacy` 4.4.8 without its `<repository>` lines to `target/spring-legacy/features.xml` (`maven-antrun-plugin` in the parent POM), because those lines bring Karaf 4.4 and Jetty 9. Containers that install `osgi-email` need a `spring [5.3,5.4)` feature from the same kind of file.
+7. Template field is named `plaintTemplate` (not `plainTemplate`) — this is the established API name.
 
 ## Related Documentation
 

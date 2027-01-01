@@ -31,6 +31,8 @@
         <feature>subethamail</feature>
         <feature dependency="true">scr</feature>
 
+        <!-- keep-javax: Handlebars still uses javax.servlet -->
+        <bundle dependency="true">mvn:javax.servlet/javax.servlet-api/3.1.0</bundle>
         <bundle>mvn:com.github.jknack/handlebars/4.2.0</bundle>
 
         <bundle>mvn:hu.blackbelt/osgi-email-api/${project.version}</bundle>
