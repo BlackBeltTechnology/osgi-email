@@ -123,3 +123,14 @@ When `EmailMessage.replyTo` is non-null, `EmailServiceImpl` SHALL set the reply-
 #### Scenario: Stop on deactivation
 - **WHEN** the component is deactivated
 - **THEN** the SMTP server SHALL be stopped
+
+### Requirement: Implementation for Jakarta Mail
+The build SHALL produce `osgi-email-impl-jakarta` from the sources of `osgi-email-impl`, for Spring 6 and Jakarta Mail. `EmailServiceImpl` SHALL be usable without OSGi, with a `JavaMailSender` in its constructor.
+
+#### Scenario: Same message on both
+- **WHEN** the same `EmailMessage` is sent with both implementations
+- **THEN** the recipients, headers, texts and attachments are the same, except that Spring 6 gives an inlined file the name `inline`
+
+#### Scenario: No javax.mail
+- **WHEN** only the dependencies of `osgi-email-impl-jakarta` are on the class path
+- **THEN** sending works
