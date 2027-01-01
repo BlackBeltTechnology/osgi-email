@@ -406,6 +406,8 @@
             <groupId>org.simplify4u.plugins</groupId>
             <artifactId>sign-maven-plugin</artifactId>
             <version>1.1.0</version>
+            <!-- a tool of the build, applications must not get it -->
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
@@ -436,6 +438,7 @@
             <modules>
                 <module>osgi-email-api</module>
                 <module>osgi-email-impl</module>
+                <module>osgi-email-impl-jakarta</module>
                 <module>osgi-email-karaf-features</module>
                 <module>osgi-email-itest</module>
             </modules>
