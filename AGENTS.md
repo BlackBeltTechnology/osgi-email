@@ -31,6 +31,7 @@
 osgi-email-parent/
 ├── osgi-email-api/              # Service interface and data models (bundle)
 ├── osgi-email-impl/             # Spring Mail + Handlebars implementation (bundle)
+├── osgi-email-impl-jakarta/     # Same sources for Spring 6 and Jakarta Mail, without OSGi (jar)
 ├── osgi-email-karaf-features/   # Karaf feature XML descriptor (feature)
 ├── osgi-email-itest/            # Pax Exam integration tests (jar)
 ├── .github/                     # CI workflows and documentation
@@ -54,6 +55,7 @@ osgi-email-parent/
 | `osgi-email-impl/` | OSGi bundle | `EmailServiceImpl` — immediate DS component implementing `EmailService`. Uses Spring's `JavaMailSender` (injected via `@Reference`), Handlebars templating with Map/JavaBean/Field value resolvers, and RFC2822 email validation. Supports `SimpleMailMessage` for plain text and `MimeMessageHelper` for HTML/attachments. |
 | `osgi-email-impl/` | OSGi bundle | `JavaMailSenderActivator` — config-required DS component that reads SMTP settings from OSGi Config Admin and registers a `JavaMailSender` service. Configured via `JavaMailSenderConfiguration` metatype (70+ SMTP properties). |
 | `osgi-email-impl/` | OSGi bundle | `LogSmtpServer` — config-required DS component that starts an embedded SubEthaSMTP server and logs all received emails. Used for testing. |
+| `osgi-email-impl-jakarta/` | jar | No sources of its own: build copies `osgi-email-impl/src/main/java` with `import javax.mail.` → `import jakarta.mail.`, without `LogSmtpServer`. Spring 6.2, Angus Mail. For `judo-platform-standalone`: `new EmailServiceImpl(JavaMailSender)`. Not for Karaf. `EmailServiceImplTest` sends to GreenMail. See change: JNG-6577. |
 
 ### Deployment Layer
 

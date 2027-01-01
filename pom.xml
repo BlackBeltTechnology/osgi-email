@@ -436,6 +436,7 @@
             <modules>
                 <module>osgi-email-api</module>
                 <module>osgi-email-impl</module>
+                <module>osgi-email-impl-jakarta</module>
                 <module>osgi-email-karaf-features</module>
                 <module>osgi-email-itest</module>
             </modules>
