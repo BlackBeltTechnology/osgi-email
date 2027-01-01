@@ -54,6 +54,14 @@ public class EmailServiceImpl implements EmailService {
     @Reference
     JavaMailSender emailSender;
 
+    public EmailServiceImpl() {
+    }
+
+    /** Without OSGi. */
+    public EmailServiceImpl(JavaMailSender emailSender) {
+        this.emailSender = emailSender;
+    }
+
     @Override
     public <M> void sendMessage(EmailMessage.EmailMessageBuilder<M> builder) {
         sendMessage(builder.build());
