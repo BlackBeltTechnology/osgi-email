@@ -406,6 +406,8 @@
             <groupId>org.simplify4u.plugins</groupId>
             <artifactId>sign-maven-plugin</artifactId>
             <version>1.1.0</version>
+            <!-- a tool of the build, applications must not get it -->
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
