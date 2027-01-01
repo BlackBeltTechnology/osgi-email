@@ -34,7 +34,7 @@
         <spring.version>5.2.0.RELEASE</spring.version>
         <email.version>1.16.18</email.version>
 
-        <karaf-features-version>3.0.0.20261231_215728_de61ea01_develop</karaf-features-version>
+        <karaf-features-version>3.0.0.20270101_161124_e22645e5_develop</karaf-features-version>
         <sonar-maven-plugin-version>3.7.0.1746</sonar-maven-plugin-version>
 
         <!--suppress UnresolvedMavenProperty -->
